@@ -1,0 +1,8 @@
+{
+  "name": "invoice-validator",
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "node --check validator.js && node --check validator.test.js",
+    "test": "node --test"
+  }
+}
