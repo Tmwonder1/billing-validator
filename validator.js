@@ -18,7 +18,7 @@ function calculateTotal(items, taxRate = 0, discountRate = 0) {
     throw new Error("Discount rate must be between 0 and 1");
   }
   const subtotal = calculateSubtotal(items);
-  const discounted = subtotal - discountRate;
+  const discounted = subtotal * (1 - discountRate);
   return Number((discounted * (1 + taxRate)).toFixed(2));
 }
 
