@@ -18,3 +18,13 @@ test("calculates total with tax", () => {
 test("rejects negative item price", () => {
   assert.throws(() => calculateSubtotal([{ name: "Bad", price: -10, qty: 1 }]));
 });
+
+test("applies percentage discount before tax", () => {
+  const items = [{ name: "Design", price: 100, qty: 2 }];
+  assert.equal(calculateTotal(items, 0.1, 0.1), 198);
+});
+
+test("rejects invalid discount rate", () => {
+  const items = [{ name: "Design", price: 100, qty: 1 }];
+  assert.throws(() => calculateTotal(items, 0.1, 1.5));
+});

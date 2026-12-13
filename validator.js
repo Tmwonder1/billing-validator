@@ -10,12 +10,16 @@ function calculateSubtotal(items) {
   }, 0);
 }
 
-function calculateTotal(items, taxRate = 0) {
+function calculateTotal(items, taxRate = 0, discountRate = 0) {
   if (taxRate < 0 || taxRate > 1) {
     throw new Error("Tax rate must be between 0 and 1");
   }
+  if (discountRate < 0 || discountRate > 1) {
+    throw new Error("Discount rate must be between 0 and 1");
+  }
   const subtotal = calculateSubtotal(items);
-  return Number((subtotal * (1 + taxRate)).toFixed(2));
+  const discounted = subtotal * (1 - discountRate);
+  return Number((discounted * (1 + taxRate)).toFixed(2));
 }
 
 module.exports = { calculateSubtotal, calculateTotal };
